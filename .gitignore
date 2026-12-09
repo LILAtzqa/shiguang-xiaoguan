@@ -1,0 +1,23 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Visual Studio
+.vs/
+.vsconfig
+
+# C# project files (Unity regenerates them)
+*.csproj
+*.sln
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Project-specific: old chapter-4 backup sources
+_backup_ch4_20261108/
