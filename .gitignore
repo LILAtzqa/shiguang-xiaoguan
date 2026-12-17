@@ -21,3 +21,7 @@ Thumbs.db
 
 # Project-specific: old chapter-4 backup sources
 _backup_ch4_20261108/
+
+# Unity Test Framework performance run output
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta

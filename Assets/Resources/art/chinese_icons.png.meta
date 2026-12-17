@@ -120,6 +120,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -334,7 +347,16 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      chinese_icons_0: -3243832474582115076
+      chinese_icons_1: -361190538785089206
+      chinese_icons_2: 4131755864099899236
+      chinese_icons_3: -3340362866396389432
+      chinese_icons_4: -8086510661470947409
+      chinese_icons_5: 9146811204019274245
+      chinese_icons_6: 3018477954449900040
+      chinese_icons_7: -8006010963449486805
+      chinese_icons_8: -3017449872944327321
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

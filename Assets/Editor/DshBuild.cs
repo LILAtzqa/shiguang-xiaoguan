@@ -10,8 +10,12 @@ using UnityEngine;
 public static class DshBuild
 {
     const string Scene = "Assets/Scenes/SampleScene.unity";
-    const string BuildDir = "C:/Users/27342/Desktop/my game/Builds/食光小馆";
-    const string Exe = BuildDir + "/食光小馆.exe";
+
+    // 构建目录跟着工程走：换一台电脑、换 clone 位置也能直接打包。
+    static string BuildRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../Builds"));
+    static string BuildDir => Path.Combine(BuildRoot, "食光小馆");
+    static string Exe => Path.Combine(BuildDir, "食光小馆.exe");
+    static string WebGLDir => Path.Combine(BuildRoot, "WebGL");
 
     [MenuItem("Tools/DSH/Build Windows Player")]
     public static void BuildWindows()
@@ -56,6 +60,51 @@ public static class DshBuild
         {
             Debug.LogError("[DSH] write text template failed: " + ex);
         }
+    }
+
+    /// <summary>
+    /// 打 WebGL 包，输出到工程下的 Builds/WebGL，可直接部署到 GitHub Pages。
+    /// </summary>
+    [MenuItem("Tools/DSH/Build WebGL")]
+    public static void BuildWebGL()
+    {
+        PlayerSettings.productName = "食光小馆";
+        PlayerSettings.companyName = "食光小馆";
+        PlayerSettings.defaultScreenWidth = 1280;
+        PlayerSettings.defaultScreenHeight = 720;
+        PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+        PlayerSettings.resizableWindow = true;
+        PlayerSettings.runInBackground = true;
+
+        // GitHub Pages 不能自定义 Content-Encoding 响应头，必须开启解压回退，
+        // 否则压缩过的 .gz/.br 文件在浏览器里加载失败。
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.decompressionFallback = true;
+
+        if (Directory.Exists(WebGLDir)) Directory.Delete(WebGLDir, true);
+        Directory.CreateDirectory(WebGLDir);
+
+        var options = new BuildPlayerOptions
+        {
+            scenes = new[] { Scene },
+            locationPathName = WebGLDir,
+            target = BuildTarget.WebGL,
+            options = BuildOptions.None,
+        };
+
+        var report = BuildPipeline.BuildPlayer(options);
+        var summary = report.summary;
+
+        Debug.Log("[DSH] webgl build " + summary.result
+            + " size=" + summary.totalSize
+            + " time=" + summary.totalTime
+            + " output=" + summary.outputPath);
+
+        if (summary.result != BuildResult.Succeeded)
+            throw new Exception("[DSH] webgl build failed: " + summary.result);
+
+        // 避免 GitHub Pages 用 Jekyll 处理 Build/ 等目录。
+        File.WriteAllText(Path.Combine(WebGLDir, ".nojekyll"), string.Empty, new UTF8Encoding(false));
     }
 
     static void WriteDocs()

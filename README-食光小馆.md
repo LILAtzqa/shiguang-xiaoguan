@@ -1,5 +1,7 @@
 # 《食光小馆》· 第一章可玩原型
 
+> 这是早期的设计与玩法说明，部分内容已落后于当前版本。下载试玩与最新构建方式见仓库根目录的 [README.md](README.md)。
+
 Unity 6000.0.30f1，2D。打开工程直接按 Play 就能玩——场景里不需要摆任何东西，  
 `Bootstrap.cs` 用 `RuntimeInitializeOnLoadMethod` 自动把相机、Canvas、EventSystem、整张地图全部建出来。
 
@@ -81,7 +83,7 @@ Unity 6000.0.30f1，2D。打开工程直接按 Play 就能玩——场景里不�
 - 火候、调味两个小游戏（第二、三章）
 - 存档、二三四季、结局
 - BGM 与音效
-- 中文像素字体（现在用的是系统黑体，见 CREDITS）
+- ~~中文像素字体~~（已改用 OFL 授权的 Fusion Pixel，见 CREDITS）
 
 ## 改内容改哪里
 
@@ -104,7 +106,6 @@ Unity 6000.0.30f1，2D。打开工程直接按 Play 就能玩——场景里不�
 
 ## 已知问题
 
-1. 中文字体用的是系统 `simhei.ttf`，**不能商用**。上线前换成缝合像素字体 Fusion Pixel（OFL），  
-   把 TTF 丢进 `Resources/fonts/`，改一下 `GameManager.Awake` 里的路径即可。
+1. ~~中文字体用的是系统 `simhei.ttf`，不能商用。~~ 现已改用 Fusion Pixel（OFL 授权），`simhei.ttf` 已移除。
 2. 游戏视图不是 16:9 时，上下会有留白；UI 按比例缩放，不影响操作。
 3. 灶台只有一格，靠近后要正对它按 E。

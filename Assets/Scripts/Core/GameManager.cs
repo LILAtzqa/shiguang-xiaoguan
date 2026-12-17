@@ -364,7 +364,6 @@ public class GameManager : MonoBehaviour
         Audio.Init(this);
 
         UIKit.Font = Resources.Load<Font>("fonts/fusion10");
-        if (UIKit.Font == null) UIKit.Font = Resources.Load<Font>("fonts/simhei");
         if (UIKit.Font == null)
             Debug.LogError("[食光] 找不到字体：Assets/Resources/fonts/fusion10.ttf");
 

@@ -8,7 +8,7 @@
 
 来源：<https://github.com/TakWolf/fusion-pixel-font>（经 npm 镜像 `@fontsource/fusion-pixel-10px-monospaced-sc` 取得 woff2，转为 TTF）
 
-> `simhei.ttf` 仍留在 `Resources/fonts/` 作为兜底，**不可商用、不可分发**，发布前请删除。
+> 曾经作为兜底的 `simhei.ttf` **不可商用、不可分发**，已从工程和构建中移除。
 
 ## 美术
 
